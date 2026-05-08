@@ -6,7 +6,7 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #2b3185 0%, #ffa8a8 100%);
     min-height: 100vh;
 }
 
@@ -29,13 +29,13 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #2d3748;
+    color: lightcoral;
 }
 
 .logo-icon {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa8a8 100%);
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -52,7 +52,7 @@ body {
 .nav-links {
     display: flex;
     gap: 5px;
-    background: rgba(102, 126, 234, 0.1);
+    background: rgba(255, 107, 107, 0.1);
     padding: 5px;
     border-radius: 12px;
 }
@@ -69,15 +69,15 @@ body {
 }
 
 .nav-link:hover {
-    background: rgba(102, 126, 234, 0.2);
+    background: rgba(255, 107, 107, 0.2);
     color: #2d3748;
 }
 
 .nav-link.active {
     background: white;
-    color: #667eea;
-    border-color: #667eea;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
 }
 
 .main-content {
@@ -107,7 +107,7 @@ body {
 .page-icon {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa8a8 100%);
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -128,7 +128,7 @@ body {
 }
 
 .stat-card {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa8a8 100%);
     color: white;
     padding: 25px;
     border-radius: 15px;
@@ -167,9 +167,9 @@ body {
 }
 
 .feature-card:hover {
-    border-color: #667eea;
+    border-color: #ff6b6b;
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
 }
 
 .feature-title {
@@ -205,8 +205,8 @@ body {
 
 .form-input:focus {
     outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
 }
 
 .btn {
@@ -220,13 +220,13 @@ body {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa8a8 100%);
     color: white;
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
 }
 
 .patient-list {
@@ -236,7 +236,7 @@ body {
 }
 
 .patient-card {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa8a8 100%);
     color: white;
     padding: 20px;
     border-radius: 12px;
@@ -280,7 +280,7 @@ body {
 .login-icon {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa8a8 100%);
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -306,6 +306,256 @@ body {
     margin-bottom: 20px;
     text-align: center;
     font-size: 0.9rem;
+}
+
+.settings-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.settings-section {
+    background: #f8f9fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.settings-section-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #2d3748;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.settings-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-label {
+    font-weight: 500;
+    color: #4a5568;
+    font-size: 0.9rem;
+}
+
+.settings-input {
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease;
+}
+
+.settings-input:focus {
+    outline: none;
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.settings-select {
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: white;
+    cursor: pointer;
+}
+
+.settings-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.settings-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.settings-preview {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa8a8 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.settings-preview-title {
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.settings-preview-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.settings-preview-value {
+    font-weight: 500;
+}
+
+/* Dark Theme */
+.theme-dark {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.theme-dark .header {
+    background: rgba(26, 26, 46, 0.95);
+}
+
+.theme-dark .nav-links {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-dark .nav-link {
+    color: #e2e8f0;
+}
+
+.theme-dark .nav-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.theme-dark .nav-link.active {
+    background: rgba(255, 255, 255, 0.9);
+    color: #1a1a2e;
+}
+
+.theme-dark .page {
+    background: rgba(26, 26, 46, 0.95);
+    color: #e2e8f0;
+}
+
+.theme-dark .page-title {
+    color: #ffffff;
+}
+
+.theme-dark .page-content {
+    color: #cbd5e0;
+}
+
+.theme-dark .feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.theme-dark .feature-title {
+    color: #ffffff;
+}
+
+.theme-dark .feature-description {
+    color: #a0aec0;
+}
+
+.theme-dark .form-label {
+    color: #e2e8f0;
+}
+
+.theme-dark .form-input,
+.theme-dark .settings-input,
+.theme-dark .settings-select {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.theme-dark .form-input:focus,
+.theme-dark .settings-input:focus,
+.theme-dark .settings-select:focus {
+    border-color: #ff6b6b;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.theme-dark .settings-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-dark .settings-section-title {
+    color: #ffffff;
+}
+
+.theme-dark .settings-label {
+    color: #e2e8f0;
+}
+
+.theme-dark .login-container {
+    background: rgba(26, 26, 46, 0.95);
+}
+
+.theme-dark .login-title {
+    color: #ffffff;
+}
+
+/* Light Theme */
+.theme-light {
+    background: linear-gradient(135deg, #f7fafc 0%, #e2e8f0 100%);
+}
+
+.theme-light .header {
+    background: rgba(255, 255, 255, 0.98);
+}
+
+.theme-light .nav-links {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.theme-light .nav-link {
+    color: #4a5568;
+}
+
+.theme-light .nav-link:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: #2d3748;
+}
+
+.theme-light .nav-link.active {
+    background: white;
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+.theme-light .page {
+    background: rgba(255, 255, 255, 0.98);
+}
+
+.theme-light .feature-card {
+    background: #ffffff;
+    border-color: #cbd5e0;
+}
+
+.theme-light .form-input,
+.theme-light .settings-input,
+.theme-light .settings-select {
+    background: #ffffff;
+    border-color: #cbd5e0;
+}
+
+.theme-light .settings-section {
+    background: #f7fafc;
+    border-color: #e2e8f0;
+}
+
+.theme-light .login-container {
+    background: rgba(255, 255, 255, 0.98);
 }
 
 @media (max-width: 768px) {

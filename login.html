@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Clinic Queue System</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Navigation Header -->
+        <header class="header">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">Clinic Queue</div>
+                </div>
+
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">
+                        Home
+                    </a>
+                    <a href="register.html" class="nav-link">
+                        Register
+                    </a>
+                    <a href="queue.html" class="nav-link">
+                        Queue
+                    </a>
+                    <a href="doctor.html" class="nav-link">
+                        Doctor
+                    </a>
+                    <a href="login.html" class="nav-link active">
+                        Login
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="login-container">
+                <div class="login-title">
+                    <div class="login-icon"></div>
+                    Admin Login
+                </div>
+
+                <div v-if="loginError" class="error-message">
+                    {{ loginError }}
+                </div>
+
+                <div v-if="loginSuccess" class="success-message">
+                    {{ loginSuccess }}
+                </div>
+
+                <form @submit.prevent="login">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input v-model="loginForm.username" type="text" class="form-input" placeholder="Enter username"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input v-model="loginForm.password" type="password" class="form-input"
+                            placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Login
+                    </button>
+                </form>
+
+                <div style="margin-top: 20px; text-align: center; color: #718096; font-size: 0.9rem;">
+                    Demo credentials: mr money / iranzi
+                </div>
+            </div>
+        </main>
+
+        <footer style="background: rgba(255, 255, 255, 0.95); margin-top: 50px; padding: 30px 20px; text-align: center; backdrop-filter: blur(10px);">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color: #2d3748; margin-bottom: 10px;">Contact Information</h3>
+                    <p style="color: #4a5568; margin-bottom: 10px;">
+                        For support and inquiries, please contact:
+                    </p>
+                    <a href="mailto:jeanbaptistenduwimana231@gmail.com" style="color: #ff6b6b; text-decoration: none; font-weight: 500;">
+                        jeanbaptistenduwimana231@gmail.com
+                    </a>
+                </div>
+                <div style="border-top: 1px solid #e2e8f0; padding-top: 20px; margin-top: 20px;">
+                    <p style="color: #718096; font-size: 0.9rem;">
+                        2026 Clinic Queue Management System. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

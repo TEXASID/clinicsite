@@ -1,4 +1,4 @@
-const { createApp, ref } = Vue;
+const { createApp, ref, toRefs, watch } = Vue;
 
 createApp({
     setup() {
@@ -12,6 +12,109 @@ createApp({
             username: '',
             password: ''
         });
+
+        // Settings
+        const settings = ref({
+            clinic: {
+                name: 'Clinic Queue Management',
+                phone: '+250 788 123 456',
+                email: 'jeanbaptistenduwimana231@gmail.com',
+                address: 'Kigali, Rwanda'
+            },
+            system: {
+                language: 'en',
+                theme: 'default',
+                autoRefresh: true,
+                refreshInterval: 30,
+                notifications: true,
+                soundAlerts: false
+            },
+            queue: {
+                maxQueueSize: 50,
+                defaultPriority: 'normal',
+                autoAssignNumbers: true,
+                startNumber: 101,
+                waitTimeAlert: 15
+            },
+            doctors: {
+                maxAppointments: 20,
+                consultationDuration: 15,
+                breakDuration: 10,
+                workingHours: '09:00-17:00'
+            }
+        });
+
+        const settingsMessage = ref('');
+
+        // Load settings from localStorage
+        const loadSettings = () => {
+            const savedSettings = localStorage.getItem('clinicSettings');
+            if (savedSettings) {
+                settings.value = JSON.parse(savedSettings);
+            }
+        };
+
+        // Save settings to localStorage
+        const saveSettings = () => {
+            localStorage.setItem('clinicSettings', JSON.stringify(settings.value));
+            settingsMessage.value = 'Settings saved successfully!';
+            setTimeout(() => {
+                settingsMessage.value = '';
+            }, 3000);
+        };
+
+        // Reset settings to default
+        const resetSettings = () => {
+            if (confirm('Are you sure you want to reset all settings to default?')) {
+                settings.value = {
+                    clinic: {
+                        name: 'Clinic Queue Management',
+                        phone: '+250 788 123 456',
+                        email: 'jeanbaptistenduwimana231@gmail.com',
+                        address: 'Kigali, Rwanda'
+                    },
+                    system: {
+                        language: 'en',
+                        theme: 'default',
+                        autoRefresh: true,
+                        refreshInterval: 30,
+                        notifications: true,
+                        soundAlerts: false
+                    },
+                    queue: {
+                        maxQueueSize: 50,
+                        defaultPriority: 'normal',
+                        autoAssignNumbers: true,
+                        startNumber: 101,
+                        waitTimeAlert: 15
+                    },
+                    doctors: {
+                        maxAppointments: 20,
+                        consultationDuration: 15,
+                        breakDuration: 10,
+                        workingHours: '09:00-17:00'
+                    }
+                };
+                saveSettings();
+            }
+        };
+
+        // Apply theme
+        const applyTheme = (theme) => {
+            document.body.className = '';
+            if (theme !== 'default') {
+                document.body.classList.add(`theme-${theme}`);
+            }
+        };
+
+        // Watch for theme changes
+        watch(() => settings.value.system.theme, (newTheme) => {
+            applyTheme(newTheme);
+        });
+
+        // Initialize settings on load
+        loadSettings();
+        applyTheme(settings.value.system.theme);
 
         // Stats
         const stats = ref({
@@ -42,10 +145,10 @@ createApp({
             reason: ''
         });
 
-        // Queue
+       
         const queue = ref([
-            { id: 1, queueNumber: 101, name: 'John Smith', department: 'General Medicine', priority: 'normal', waitTime: 15 },
-            { id: 2, queueNumber: 102, name: 'Sarah Johnson', department: 'Pediatrics', priority: 'urgent', waitTime: 10 },
+            { id: 1, queueNumber: 101, name: 'mr money', department: 'General Medicine', priority: 'normal', waitTime: 15 },
+            { id: 2, queueNumber: 102, name: 'lover', department: 'Pediatrics', priority: 'urgent', waitTime: 10 },
             { id: 3, queueNumber: 103, name: 'Michael Brown', department: 'Cardiology', priority: 'normal', waitTime: 5 }
         ]);
 
@@ -54,12 +157,11 @@ createApp({
             startTime: '10:30 AM'
         });
 
-        // Authentication methods
         const login = () => {
             loginError.value = '';
             loginSuccess.value = '';
 
-            // Simple authentication (in real app, this would be server-side)
+  // Simple authentication (in real app, this would be server-side)
             if (loginForm.value.username === 'mr money' && loginForm.value.password === 'iranzi') {
                 isLoggedIn.value = true;
                 loginSuccess.value = 'Login successful! Redirecting to admin panel...';
@@ -89,10 +191,10 @@ createApp({
             return true;
         };
 
-        // Methods
+        
         const registerPatient = () => {
             alert(`Patient ${patient.value.name} registered successfully! Queue number: #${Math.floor(Math.random() * 1000) + 1}`);
-            // Reset form
+            
             patient.value = {
                 name: '',
                 phone: '',
@@ -137,6 +239,8 @@ createApp({
             loginError,
             loginSuccess,
             loginForm,
+            settings,
+            settingsMessage,
             stats,
             doctorStats,
             adminStats,
@@ -146,6 +250,9 @@ createApp({
             login,
             logout,
             checkAdminAccess,
+            saveSettings,
+            resetSettings,
+            loadSettings,
             registerPatient,
             serveNext,
             startSession,

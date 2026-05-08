@@ -21,24 +21,28 @@
 
                 <nav class="nav-links">
                     <a @click="currentPage = 'home'" :class="['nav-link', { active: currentPage === 'home' }]">
-                        🏠 Home
+                        Home
                     </a>
                     <a @click="currentPage = 'register'" :class="['nav-link', { active: currentPage === 'register' }]">
-                        📝 Register
+                        Register
                     </a>
                     <a @click="currentPage = 'queue'" :class="['nav-link', { active: currentPage === 'queue' }]">
-                        📋 Queue
+                        Queue
                     </a>
                     <a @click="currentPage = 'doctor'" :class="['nav-link', { active: currentPage === 'doctor' }]">
-                        👨‍⚕️ Doctor
+                        👨 Doctor
                     </a>
                     <a v-if="!isLoggedIn" @click="currentPage = 'login'"
                         :class="['nav-link', { active: currentPage === 'login' }]">
-                        🔐 Login
+                        Login
                     </a>
                     <a v-if="isLoggedIn" @click="currentPage = 'admin'"
                         :class="['nav-link', { active: currentPage === 'admin' }]">
-                        ⚙️ Admin
+                        Admin
+                    </a>
+                    <a v-if="isLoggedIn" @click="currentPage = 'settings'"
+                        :class="['nav-link', { active: currentPage === 'settings' }]">
+                        ⚙️ Settings
                     </a>
                     <a v-if="isLoggedIn" @click="logout" class="nav-link">
                         🚪 Logout
@@ -339,6 +343,201 @@
                 </div>
             </div>
         </main>
+    </div>
+
+    <!-- Settings Page -->
+    <div v-if="currentPage === 'settings'" class="page" v-show="checkAdminAccess()">
+        <div class="page-title">
+            <div class="page-icon">⚙️</div>
+            System Settings
+        </div>
+
+        <div class="page-content">
+            <div v-if="settingsMessage" class="success-message">
+                {{ settingsMessage }}
+            </div>
+
+            <div class="settings-container">
+                <!-- Clinic Information -->
+                <div class="settings-section">
+                    <div class="settings-section-title">
+                        🏥 Clinic Information
+                    </div>
+                    <div class="settings-grid">
+                        <div class="settings-item">
+                            <label class="settings-label">Clinic Name</label>
+                            <input v-model="settings.clinic.name" type="text" class="settings-input"
+                                placeholder="Enter clinic name">
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Phone Number</label>
+                            <input v-model="settings.clinic.phone" type="tel" class="settings-input"
+                                placeholder="Enter phone number">
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Email Address</label>
+                            <input v-model="settings.clinic.email" type="email" class="settings-input"
+                                placeholder="Enter email address">
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Address</label>
+                            <input v-model="settings.clinic.address" type="text" class="settings-input"
+                                placeholder="Enter clinic address">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Settings -->
+                <div class="settings-section">
+                    <div class="settings-section-title">
+                        💻 System Settings
+                    </div>
+                    <div class="settings-grid">
+                        <div class="settings-item">
+                            <label class="settings-label">Language</label>
+                            <select v-model="settings.system.language" class="settings-select">
+                                <option value="en">English</option>
+                                <option value="fr">Français</option>
+                                <option value="rw">Kinyarwanda</option>
+                            </select>
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Theme</label>
+                            <select v-model="settings.system.theme" class="settings-select">
+                                <option value="default">Default</option>
+                                <option value="dark">Dark</option>
+                                <option value="light">Light</option>
+                            </select>
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Refresh Interval (seconds)</label>
+                            <input v-model.number="settings.system.refreshInterval" type="number" class="settings-input"
+                                min="10" max="300">
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">
+                                <input v-model="settings.system.autoRefresh" type="checkbox" class="settings-checkbox">
+                                Auto Refresh
+                            </label>
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">
+                                <input v-model="settings.system.notifications" type="checkbox"
+                                    class="settings-checkbox">
+                                Enable Notifications
+                            </label>
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">
+                                <input v-model="settings.system.soundAlerts" type="checkbox" class="settings-checkbox">
+                                Sound Alerts
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Queue Settings -->
+                <div class="settings-section">
+                    <div class="settings-section-title">
+                        📋 Queue Settings
+                    </div>
+                    <div class="settings-grid">
+                        <div class="settings-item">
+                            <label class="settings-label">Maximum Queue Size</label>
+                            <input v-model.number="settings.queue.maxQueueSize" type="number" class="settings-input"
+                                min="10" max="200">
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Default Priority</label>
+                            <select v-model="settings.queue.defaultPriority" class="settings-select">
+                                <option value="normal">Normal</option>
+                                <option value="urgent">Urgent</option>
+                                <option value="emergency">Emergency</option>
+                            </select>
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Start Queue Number</label>
+                            <input v-model.number="settings.queue.startNumber" type="number" class="settings-input"
+                                min="1" max="999">
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Wait Time Alert (minutes)</label>
+                            <input v-model.number="settings.queue.waitTimeAlert" type="number" class="settings-input"
+                                min="5" max="60">
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">
+                                <input v-model="settings.queue.autoAssignNumbers" type="checkbox"
+                                    class="settings-checkbox">
+                                Auto Assign Numbers
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor Settings -->
+                <div class="settings-section">
+                    <div class="settings-section-title">
+                        👨‍⚕️ Doctor Settings
+                    </div>
+                    <div class="settings-grid">
+                        <div class="settings-item">
+                            <label class="settings-label">Max Appointments per Day</label>
+                            <input v-model.number="settings.doctors.maxAppointments" type="number"
+                                class="settings-input" min="5" max="50">
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Consultation Duration (minutes)</label>
+                            <input v-model.number="settings.doctors.consultationDuration" type="number"
+                                class="settings-input" min="5" max="60">
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Break Duration (minutes)</label>
+                            <input v-model.number="settings.doctors.breakDuration" type="number" class="settings-input"
+                                min="5" max="30">
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">Working Hours</label>
+                            <input v-model="settings.doctors.workingHours" type="text" class="settings-input"
+                                placeholder="e.g., 09:00-17:00">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Preview -->
+                <div class="settings-preview">
+                    <div class="settings-preview-title">📊 Current Settings Summary</div>
+                    <div class="settings-preview-item">
+                        <span>Clinic Name:</span>
+                        <span class="settings-preview-value">{{ settings.clinic.name }}</span>
+                    </div>
+                    <div class="settings-preview-item">
+                        <span>Language:</span>
+                        <span class="settings-preview-value">{{ settings.system.language.toUpperCase() }}</span>
+                    </div>
+                    <div class="settings-preview-item">
+                        <span>Max Queue Size:</span>
+                        <span class="settings-preview-value">{{ settings.queue.maxQueueSize }} patients</span>
+                    </div>
+                    <div class="settings-preview-item">
+                        <span>Consultation Time:</span>
+                        <span class="settings-preview-value">{{ settings.doctors.consultationDuration }} min</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="settings-actions">
+                    <button @click="saveSettings" class="btn btn-primary">
+                        💾 Save Settings
+                    </button>
+                    <button @click="resetSettings" class="btn" style="background: #e53e3e; color: white;">
+                        🔄 Reset to Default
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </main>
     </div>
 
     <!-- Footer -->
